@@ -1,75 +1,111 @@
-# React + TypeScript + Vite
+# ElectroHub Admin Panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ElectroHub Admin Panel is the administration interface for managing the ElectroHub electronics marketplace. It provides tools for monitoring sales, managing sellers and products, processing orders, reviewing financial activity, updating content, and configuring application settings.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Dashboard with key marketplace metrics and charts
+- Seller management
+- Product catalog management
+- Category management
+- Order management
+- Finance overview
+- CMS management
+- Application settings
+- Admin login interface
+- Responsive administration layout
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Ant Design
+- Recharts
+- Axios
+- Day.js
+- Lucide React
 
-## Expanding the ESLint configuration
+## Routes
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Route | Page |
+| --- | --- |
+| `/login` | Admin login |
+| `/admin/dashboard` | Dashboard |
+| `/admin/sellers` | Sellers |
+| `/admin/categories` | Categories |
+| `/admin/products` | Products |
+| `/admin/orders` | Orders |
+| `/admin/finance` | Finance |
+| `/admin/cms` | CMS |
+| `/admin/settings` | Settings |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Unknown routes redirect to `/admin/dashboard`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Requirements
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18 or newer
+- npm
+- A running ElectroHub API, if API-backed features are being used
 
+## Installation
+
+From this directory:
+
+```powershell
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment Variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a `.env.local` file in the admin panel directory:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```env
+VITE_API_BASE_URL=http://localhost:5239
 ```
+
+Use `.env.example` for committed environment templates instead of adding real credentials or environment-specific values to Git.
+
+## Development
+
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+Vite will print the local URL in the terminal, normally `http://localhost:5173`.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check the project and create a production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build locally |
+
+## Production Build
+
+```powershell
+npm run build
+npm run preview
+```
+
+The generated production files are written to `dist/`.
+
+## Project Structure
+
+```text
+src/
+  components/       Reusable UI components
+  layouts/          Application layouts
+  pages/            Admin feature pages
+  App.tsx           Application routes
+  main.tsx          React entry point
+```
+
+## Repository
+
+- GitHub: https://github.com/jayeshaswani67/ElectroHub
